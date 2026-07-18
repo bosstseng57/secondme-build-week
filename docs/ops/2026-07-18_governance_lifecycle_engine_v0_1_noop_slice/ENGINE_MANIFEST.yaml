@@ -1,0 +1,54 @@
+engine: governance_lifecycle
+name: Governance Lifecycle Engine
+version: "0.1"
+maturity: E1
+status: frozen
+release_train:
+  version: v0.1
+  gate: Architecture Acceptance
+  production_control: false
+domain_owner: governance
+state_truth:
+  - GovernanceAction
+aggregate:
+  - GovernanceAction
+records:
+  - ApprovalBinding
+  - DispatchResult
+  - ObservationRecord
+  - ValidationResult
+  - CloseoutRecord
+  - TransitionRecord
+compatibility:
+  - legacy_governance_event_dict_adapter
+production_integration: false
+runtime_enforcement: false
+external_side_effects: false
+repository: in_memory_isolated_test_storage
+shared_identity:
+  - governance_action_id
+  - action_version
+  - action_hash
+  - correlation_id
+  - causation_id
+depends_on: []
+future:
+  - observe_only_integration
+  - production_shadow
+  - controlled_enforcement
+freeze_policy:
+  allowed:
+    - bug_fix
+    - security_fix
+    - test_fix
+    - documentation_clarification
+  disallowed:
+    - new_lifecycle_state
+    - new_aggregate_field
+    - new_lifecycle_path
+    - new_production_api
+    - new_runtime_behavior
+    - production_db_persistence
+    - scheduler_worker_or_agent_bus_wiring
+    - runtime_enforcement
+

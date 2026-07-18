@@ -1,0 +1,38 @@
+{
+  "governance_action_id": "buildweek-demo-duplicate-payment-001",
+  "fixture": "duplicate_payment_review",
+  "synthetic_data": true,
+  "demo_only": true,
+  "production_action": false,
+  "external_side_effects_allowed": false,
+  "goal": "Hold a suspected duplicate payment for human review and validate that the lifecycle can be replayed without external effects.",
+  "risk_score": 86,
+  "trust_score": 42,
+  "business_impact_score": 78,
+  "approval_requirement": {
+    "required": true,
+    "policy_reference": "governance_lifecycle_v0.1_noop",
+    "approver_type": "human"
+  },
+  "decision": "hold_for_manual_review",
+  "expected_lifecycle": [
+    "draft",
+    "planned",
+    "waiting_approval",
+    "approved",
+    "dispatched",
+    "observed",
+    "validated",
+    "closed",
+    "archived"
+  ],
+  "validation": {
+    "expected_outcome": "pass",
+    "effect_count": 0,
+    "side_effect_detected": false
+  },
+  "audit_memory": {
+    "memory_candidate_reference": "memory_candidate:buildweek-demo-duplicate-payment-001",
+    "archive_eligible": true
+  }
+}
